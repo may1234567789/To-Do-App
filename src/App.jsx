@@ -1,17 +1,30 @@
 import Head from './components/head.jsx'
 import Task from './components/ToDoItem.jsx'
 import AddToDoItems from './components/AddToDoItems.jsx'
+import { useState } from 'react';
 
 function App() {
   const todoItems = [
-    { name: "Buy Milk", date: "12/07/24" },
-    { name: "Walk the Dog", date: "13/07/24" },
-    { name: "Read a Book", date: "14/07/24" }
+
   ];
+
+  const [items, setItems] = useState(todoItems);
+
+  const onNewItem = (itemName, itemDate) => {
+    setItems([...items, { name: itemName, date: itemDate }]);
+
+  }
+
+  const onDeleteClick = (itemName) => {
+    const newToDoItems = todoItems.filter(item => item.name !== todoItems)
+    setItems(newToDoItems)
+    console.log(`Iteam Deleated ${itemName}`)
+  }
+
   return (
     <div>
-      <Head />
-      <AddToDoItems todoItems={todoItems} />
+      <Head onNewItem={onNewItem} />
+      <AddToDoItems todoItems={items} onDeleteClick={onDeleteClick} />
     </div>
   )
 }

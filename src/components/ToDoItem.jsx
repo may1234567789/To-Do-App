@@ -1,4 +1,4 @@
-function Task({ todoName, todoDate }) {
+function Task({ todoName, todoDate, onDeleteClick }) {
 
     return (
         <div>
@@ -10,7 +10,7 @@ function Task({ todoName, todoDate }) {
                     {todoDate}
                 </div>
                 <div class="col">
-                    <button type="button" class="btn btn-danger">Delete</button>
+                    <button type="button" class="btn btn-danger" onClick={() => onDeleteClick(todoName)}>Delete</button>
                 </div>
             </div>
         </div>

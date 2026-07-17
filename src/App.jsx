@@ -2,10 +2,10 @@ import Head from './components/head.jsx'
 import Task from './components/ToDoItem.jsx'
 import AddToDoItems from './components/AddToDoItems.jsx'
 import { useState } from 'react';
+import TodoItemsContext from "./store/todoitems_store.jsx"
 
 function App() {
   const todoItems = [
-
   ];
 
   const [items, setItems] = useState(todoItems);
@@ -22,10 +22,12 @@ function App() {
   }
 
   return (
-    <div>
-      <Head onNewItem={onNewItem} />
-      <AddToDoItems todoItems={items} onDeleteClick={onDeleteClick} />
-    </div>
+    <TodoItemsContext.Provider value={[]}>
+      <div>
+        <Head onNewItem={onNewItem} />
+        <AddToDoItems todoItems={items} onDeleteClick={onDeleteClick} />
+      </div>
+    </TodoItemsContext.Provider>
   )
 }
 

@@ -1,3 +1,5 @@
-import { useContext } from "react"
+import { createContext } from "react"
 
-const TodoItems = createContext();
+const TodoItemsContext = createContext([]);
+
+export default TodoItemsContext;
